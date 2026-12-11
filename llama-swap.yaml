@@ -25,6 +25,7 @@ models:
       -ub 1024
       --spec-draft-n-ubatch 128
       --moe-cache-mib 4730
+      --cache-ram 1024
       -ngl 99
       -fa on
       -ctk q8_0

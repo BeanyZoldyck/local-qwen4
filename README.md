@@ -30,6 +30,8 @@ powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
 
 That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
 
+RAM is the tight resource: llama-server needs ~20-22 GB resident (CPU experts + the 11 GB per-layer embedding table) out of 32 GB. `--cache-ram 1024` caps llama.cpp's RAM prompt cache (default 8 GB), which otherwise grows ~4 GB within a few long requests. When available RAM falls to ~1-2 GB, weights get re-read from the SSD every token and decode drops to ~20 tok/s. Keep other GPU users off the card too (e.g. faster-whisper on CUDA took ~2 GB of VRAM and pushed llama-server into sysmem spill).
+
 After stopping llama-server, wait ~45 s before the next load. A server started within seconds of the previous one decodes ~5% slower (~119 vs ~126 tok/s, same tokens) for its whole life; 4/4 loads after a 45 s gap were fast.
 
 ## Performance left on the table
