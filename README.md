@@ -35,7 +35,7 @@ That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at th
 - OpenAI: `http://127.0.0.1:9292/v1`
 - Model id: `qwen4`
 - Pi: `pi/models.json` (copy into `~/.pi/agent/models.json`)
-- Discord: `discord/` → `LLM_BASE_URL=http://127.0.0.1:9292` (see `.env.example`; never commit `.env`)
+- Discord bot source is `discord/` (start with `discord\run-bot.bat`). `C:\Users\chuka\discord-ollama-bot` is a junction to that folder. `.env` stays untracked.
 
 ## Video
 
