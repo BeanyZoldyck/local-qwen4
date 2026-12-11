@@ -9,8 +9,8 @@ Local **Qwen4-35B-A3B** stack on an **RTX 4070 Ti SUPER** (16 GB VRAM, ~32 GB RA
 | GPU | NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB |
 | RAM | ~32 GB |
 | Quant | Qwara Unsloth **UD-IQ3_XXS abliterated** (OrcaRouter Mix-33G rank-3) |
-| Decode | ~122 tok/s short, ~126 on unseen prompts, ~95-97 tok/s at 24k ctx; `--load-mode mmap+mlock` (keeps the CPU experts resident, no extra RAM), MTP n-max 2, experts of layers 6-33 on CPU (`-ot ...=CPU`, keeps first/last 6 on GPU) + `--moe-cache-mib 5340` + `--spec-draft-n-ubatch 128` (GPU cache of hot CPU experts; ~600 MB below the point where WDDM starts spilling to sysmem, at 600 MB headroom), `-ub 1024` |
-| Context | 262144, `-np 1`, q5_1 KV (draft KV stays f16: quantizing it slows long-ctx decode ~2.5x), hybrid attn |
+| Decode | ~118-120 tok/s short, ~123 on unseen prompts, ~105 tok/s at 24k ctx (pp ~1230 tok/s); llama.cpp b13171, `--load-mode mmap+mlock` (keeps the CPU experts resident, no extra RAM), MTP n-max 2, experts of layers 6-33 on CPU (`-ot ...=CPU`, keeps first/last 6 on GPU) + `--moe-cache-mib 5030` + `--spec-draft-n-ubatch 128` (GPU cache of hot CPU experts; ~600 MB below the point where WDDM starts spilling to sysmem), `-ub 1024` |
+| Context | 262144, `-np 1`, q8_0 KV (q8_0 has a compiled FlashAttention vector kernel; q5_1 is converted to f16 every step, ~9% slower decode at 24k ctx. Draft KV stays f16: quantizing it slows long-ctx decode ~2.5x), hybrid attn |
 
 Weights stay on disk (not in git):
 
@@ -18,7 +18,7 @@ Weights stay on disk (not in git):
 - `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf` (engram)
 - `D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf`
 
-llama-server: `C:\Users\chuka\llama-cpp-b13042\llama-server.exe` (Qwen4 MoE). ffmpeg: `C:\Users\chuka\Documents\ffmpeg\bin`.
+llama-server: `C:\Users\chuka\llama-cpp-b13171\llama-server.exe` (Qwen4 MoE). ffmpeg: `C:\Users\chuka\Documents\ffmpeg\bin`.
 
 ## Start
 
