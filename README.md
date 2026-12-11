@@ -30,6 +30,18 @@ powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
 
 That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
 
+## Variants
+
+Pick one with the request's `model` field (Pi: `/model`). Only one is loaded at a time; asking for another unloads the current one. Free these resources before loading:
+
+| Model id | Decode (DIVERSE) | Image+video | VRAM | System RAM | Notes |
+|---|---|---|---|---|---|
+| `qwen4` | ~126 tok/s (74 on a bad load) | 23.6 s | whole card (15.6 GB) + 2.8 GB spilled into RAM | ~21.7 GB | Fastest when Windows spills cold buffers; default for the Discord bot and Pi |
+| `qwen4-stable` | ~102 tok/s | 10.8 s | whole card (15.6 GB), no spill | ~19.4 GB | Steady speed, fastest image/video |
+| `qwen4-stable-cpuvision` | ~108 tok/s | 43 s | 15.2 GB, no spill | ~20.3 GB | Steady speed, vision encoder on CPU |
+
+RAM is the bigger requirement, not only VRAM: every variant keeps ~9.5 GB of CPU-side experts plus the 11 GB per-layer embedding table in system RAM, and `qwen4`'s VRAM spill adds ~2.3 GB more. All three fill the GPU, so close other GPU users (e.g. faster-whisper on CUDA) first. Switching variants restarts llama-server immediately, which can land in the ~5% slower start described below; reload after ~45 s if speed matters.
+
 RAM is the tight resource: llama-server needs ~20-22 GB resident (CPU experts + the 11 GB per-layer embedding table) out of 32 GB. `--cache-ram 1024` caps llama.cpp's RAM prompt cache (default 8 GB), which otherwise grows ~4 GB within a few long requests. When available RAM falls to ~1-2 GB, weights get re-read from the SSD every token and decode drops to ~20 tok/s. Keep other GPU users off the card too (e.g. faster-whisper on CUDA took ~2 GB of VRAM and pushed llama-server into sysmem spill).
 
 After stopping llama-server, wait ~45 s before the next load. A server started within seconds of the previous one decodes ~5% slower (~119 vs ~126 tok/s, same tokens) for its whole life; 4/4 loads after a 45 s gap were fast.
@@ -125,7 +137,7 @@ Skipped for ergonomics:
 ## Endpoints
 
 - OpenAI: `http://127.0.0.1:9292/v1`
-- Model id: `qwen4`
+- Model ids: `qwen4`, `qwen4-stable`, `qwen4-stable-cpuvision` (see [Variants](#variants))
 - Pi: `pi/models.json` (copy into `~/.pi/agent/models.json`)
 - Discord bot source is `discord/` (start with `discord\run-bot.bat`). `C:\Users\chuka\discord-ollama-bot` is a junction to that folder. `.env` stays untracked.
 
