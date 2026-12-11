@@ -1,0 +1,54 @@
+# local4ts
+
+Local **Qwen4-35B-A3B** stack on an **RTX 4070 Ti SUPER** (16 GB VRAM, ~32 GB RAM). llama.cpp + llama-swap only. Configs and scripts; **no GGUF weights**.
+
+## Hardware and model
+
+| | |
+|---|---|
+| GPU | NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB |
+| RAM | ~32 GB |
+| Quant | Qwara Unsloth **UD-IQ3_XXS abliterated** (OrcaRouter Mix-33G rank-3) |
+| Decode | ~30 tok/s, MTP n-max 3, ~15.5 GB VRAM in use |
+| Context | 262144, `-np 1`, q8 KV, hybrid attn |
+
+Weights stay on disk (not in git):
+
+- `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf`
+- `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf` (engram)
+- `D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf`
+
+llama-server: `C:\Users\chuka\llama-cpp-b13042\llama-server.exe` (Qwen4 MoE). ffmpeg: `C:\Users\chuka\Documents\ffmpeg\bin`.
+
+## Stay loaded
+
+`llama-swap.yaml`: **`ttl: 0`** (never idle-unload) and **`hooks.on_startup.preload: [qwen4]`**.
+
+Restart llama-swap after config changes.
+
+```powershell
+powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
+```
+
+That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
+
+## Endpoints
+
+- OpenAI: `http://127.0.0.1:9292/v1`
+- Model id: `qwen4`
+- Pi: `pi/models.json` (copy into `~/.pi/agent/models.json`)
+- Discord: `discord/` → `LLM_BASE_URL=http://127.0.0.1:9292` (see `.env.example`; never commit `.env`)
+
+## Video
+
+```powershell
+powershell -File C:\Users\chuka\local4ts\llama\infer-video.ps1 -Server -Video "D:\clip.mp4"
+```
+
+Pi video needs `npm:pi-video` and ffmpeg on PATH. Pi `input` must stay `["text","image"]` on 0.74.x (no `"video"` in the array).
+
+## Do not
+
+- 4-bit / NVFP4 / DFlash2 on this Ada card as a drop-in (VRAM + runtime)
+- `--lora` Cyber adapter onto the Qwara abliterated GGUF
+- Commit GGUFs, Discord tokens, or llama.cpp binaries

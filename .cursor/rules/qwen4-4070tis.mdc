@@ -1,0 +1,18 @@
+---
+description: RTX 4070 Ti SUPER local Qwen4 llama.cpp setup (local4ts)
+alwaysApply: true
+---
+
+# local4ts — Qwen4 on 4070 Ti SUPER
+
+This machine: **RTX 4070 Ti SUPER 16 GB**, **~32 GB RAM**, Windows. Inference is **llama.cpp only** (not Ollama).
+
+- Proxy: `llama-swap` `127.0.0.1:9292`, model id **`qwen4`**
+- Runtime config: `C:\Users\chuka\local4ts\llama-swap.yaml` (`ttl: 0`, preload `qwen4`)
+- Start: `powershell -File C:\Users\chuka\llama\start-llama-swap.ps1`
+- Server: `C:\Users\chuka\llama-cpp-b13042\llama-server.exe` (needs `qwen4_moe`)
+- Weights: Qwara Unsloth **UD-IQ3_XXS abliterated** under `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\` + `mmproj-BF16.gguf`
+- Flags: mmap + lazy PLE CPU, `-c 262144`, `-np 1`, q8 KV, flash-attn, **MTP** `--spec-draft-n-max 3`, `-fit on`
+- Clients: Pi (`llama-swap` / `qwen4`, thinking map medium→high), Discord bot → `:9292`
+- Abliterated GGUFs only. Do not stack Cyber LoRA on Qwara. Stay IQ3 on this 16 GB card (~30 tok/s).
+- Do not start Ollama while Qwen4 is loaded. Do not commit `.env`, tokens, or GGUFs.

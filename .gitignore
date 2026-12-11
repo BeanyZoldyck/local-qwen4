@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+*.db
+__pycache__/
+.venv/
+*.gguf
+*.exe
+*.dll
+*.pyc
+.DS_Store
+Thumbs.db

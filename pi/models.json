@@ -1,0 +1,26 @@
+{
+  "providers": {
+    "llama-swap": {
+      "api": "openai-completions",
+      "apiKey": "llama-swap",
+      "baseUrl": "http://127.0.0.1:9292/v1",
+      "models": [
+        {
+          "contextWindow": 262144,
+          "id": "qwen4",
+          "name": "qwen4 (35B-A3B IQ3 abliterated)",
+          "input": ["text", "image"],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "xhigh"
+          }
+        }
+      ]
+    }
+  }
+}
