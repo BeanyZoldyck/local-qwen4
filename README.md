@@ -9,7 +9,7 @@ Local **Qwen4-35B-A3B** stack on an **RTX 4070 Ti SUPER** (16 GB VRAM, ~32 GB RA
 | GPU | NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB |
 | RAM | ~32 GB |
 | Quant | Qwara Unsloth **UD-IQ3_XXS abliterated** (OrcaRouter Mix-33G rank-3) |
-| Decode | ~115 tok/s short and on unseen prompts, ~90 tok/s at 24k ctx; MTP n-max 2, `-ncmoe 28` + `--moe-cache-mib 4400` (GPU cache of hot CPU experts; ~600 MB below the point where WDDM starts spilling to sysmem, ~5000 MiB), `-ub 1024` |
+| Decode | ~115 tok/s short and on unseen prompts, ~90 tok/s at 24k ctx; MTP n-max 2, `-ncmoe 28` + `--moe-cache-mib 4800` + `--spec-draft-n-ubatch 128` (GPU cache of hot CPU experts; ~600 MB below the point where WDDM starts spilling to sysmem, ~5000 MiB), `-ub 1024` |
 | Context | 262144, `-np 1`, q5_1 KV (draft KV stays f16: quantizing it slows long-ctx decode ~2.5x), hybrid attn |
 
 Weights stay on disk (not in git):
