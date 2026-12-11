@@ -17,14 +17,13 @@ models:
       --image-max-tokens 256
       --load-mode mmap
       --lazy-mode on
-      -ot per_layer_token_embd=CPU
+      -ot per_layer_token_embd=CPU,blk\.([6-9]|[12][0-9]|3[0-3])\.ffn_(up|gate|down)_exps.*=CPU
       -c 262144
       -fitc 65536
       -np 1
       -b 2048
       -ub 1024
       --spec-draft-n-ubatch 128
-      -ncmoe 28
       --moe-cache-mib 4800
       -ngl 99
       -fa on
