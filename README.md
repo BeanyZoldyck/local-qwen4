@@ -32,6 +32,12 @@ That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at th
 
 After stopping llama-server, wait ~45 s before the next load. A server started within seconds of the previous one decodes ~5% slower (~119 vs ~126 tok/s, same tokens) for its whole life; 4/4 loads after a 45 s gap were fast.
 
+## Performance left on the table
+
+Skipped for ergonomics:
+
+- **CUDA 13.5 build of llama.cpp** (`llama-b13171-bin-win-cuda-13.5-x64.zip`, same release as the CUDA 12.4 build in use). It needs NVIDIA driver 580+; this machine stays on 560.94 (CUDA 12.6) to avoid a driver update. Untested, so the gain is unknown.
+
 ## Endpoints
 
 - OpenAI: `http://127.0.0.1:9292/v1`
