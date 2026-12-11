@@ -24,7 +24,8 @@ models:
       -b 2048
       -ub 1024
       --spec-draft-n-ubatch 512
-      -ncmoe 14
+      -ncmoe 20
+      --moe-cache-mib 1800
       -ngl 99
       -fa on
       -ctk q5_1
