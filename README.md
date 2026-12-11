@@ -54,7 +54,7 @@ Skipped for ergonomics:
 powershell -File C:\Users\chuka\local4ts\llama\infer-video.ps1 -Server -Video "D:\clip.mp4"
 ```
 
-Pi video needs `npm:pi-video` and ffmpeg on PATH. Pi `input` must stay `["text","image"]` on 0.74.x (no `"video"` in the array).
+Pi video needs `npm:pi-video` and ffmpeg on PATH. Pi `input` must stay `["text","image"]` (checked on Pi 1.9.1): the models.json schema allows only those two, and adding `"video"` fails validation and drops the whole llama-swap provider. pi-video works around that by checking the endpoint's `/models` response for video support and attaching the video itself. pi-video needs Pi 1.x and Node >= 22.19 (this machine: Pi 1.9.1, Node 22.24).
 
 ## Do not
 
