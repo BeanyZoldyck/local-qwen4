@@ -30,7 +30,7 @@ models:
       -ctk q5_1
       -ctv q5_1
       --spec-type draft-mtp
-      --spec-draft-n-max 3
+      --spec-draft-n-max 2
       -fit on
       --jinja
       --temp 1.0
