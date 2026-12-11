@@ -19,6 +19,36 @@
             "high": "high",
             "xhigh": "xhigh"
           }
+        },
+        {
+          "contextWindow": 262144,
+          "id": "qwen4-stable",
+          "name": "qwen4 stable (no VRAM spill, ~102 tok/s)",
+          "input": ["text", "image"],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "xhigh"
+          }
+        },
+        {
+          "contextWindow": 262144,
+          "id": "qwen4-stable-cpuvision",
+          "name": "qwen4 stable, vision on CPU (no VRAM spill, ~108 tok/s)",
+          "input": ["text", "image"],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "high",
+            "high": "high",
+            "xhigh": "xhigh"
+          }
         }
       ]
     }

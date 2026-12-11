@@ -1,43 +1,73 @@
 # llama-swap: Discord bot talks to :9292 with model=qwen4
 # qwen4 weights: Qwara Unsloth UD-IQ3_XXS abliterated
 # Canonical copy: C:\Users\chuka\Documents\GitHub\local4ts\llama-swap.yaml
+#
+# Three ways to run the same model; pick one with the request's "model" field.
+# Only one is loaded at a time: asking for another unloads the current one.
+#   qwen4                   fastest (~126 tok/s) but asks for ~2.7 GB more GPU memory than
+#                           Windows leaves free; WDDM spills it to system RAM, and on a bad
+#                           load the wrong buffers spill (seen 74 tok/s)
+#   qwen4-stable            no spill: vision encoder on GPU, smaller expert cache
+#                           (~102 tok/s, fastest image/video)
+#   qwen4-stable-cpuvision  no spill: vision encoder on CPU, expert cache 2730
+#                           (~108 tok/s, image/video ~4x slower)
+# Resource needs per variant: README "Benchmarks".
 healthCheckTimeout: 900
 logLevel: info
 listen: "127.0.0.1:9292"
 
+macros:
+  qwen4-base: >
+    C:\Users\chuka\llama-cpp-b13171\llama-server.exe
+    -m D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf
+    --mmproj D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf
+    --media-path D:\models\qwen-media\
+    --video-fps 2
+    --video-ffmpeg-dir C:\Users\chuka\Documents\ffmpeg\bin
+    --image-max-tokens 256
+    --load-mode mmap+mlock
+    --lazy-mode on
+    -ot per_layer_token_embd=CPU,blk\.([6-9]|[12][0-9]|3[0-3])\.ffn_(up|gate|down)_exps.*=CPU
+    -c 262144
+    -fitc 65536
+    -np 1
+    -b 2048
+    -ub 1024
+    --spec-draft-n-ubatch 128
+    --cache-ram 1024
+    -ngl 99
+    -fa on
+    -ctk q8_0
+    -ctv q8_0
+    --spec-type draft-mtp
+    --spec-draft-n-max 2
+    -fit on
+    --jinja
+    --temp 1.0
+    --top-p 0.95
+    --top-k 20
+    --min-p 0.0
+    --host 127.0.0.1
+
 models:
   qwen4:
     cmd: >
-      C:\Users\chuka\llama-cpp-b13171\llama-server.exe
-      -m D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf
-      --mmproj D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf
-      --media-path D:\models\qwen-media\
-      --video-fps 2
-      --video-ffmpeg-dir C:\Users\chuka\Documents\ffmpeg\bin
-      --image-max-tokens 256
-      --load-mode mmap+mlock
-      --lazy-mode on
-      -ot per_layer_token_embd=CPU,blk\.([6-9]|[12][0-9]|3[0-3])\.ffn_(up|gate|down)_exps.*=CPU
-      -c 262144
-      -fitc 65536
-      -np 1
-      -b 2048
-      -ub 1024
-      --spec-draft-n-ubatch 128
+      ${qwen4-base}
       --moe-cache-mib 4730
-      --cache-ram 1024
-      -ngl 99
-      -fa on
-      -ctk q8_0
-      -ctv q8_0
-      --spec-type draft-mtp
-      --spec-draft-n-max 2
-      -fit on
-      --jinja
-      --temp 1.0
-      --top-p 0.95
-      --top-k 20
-      --min-p 0.0
-      --host 127.0.0.1
+      --port ${PORT}
+    ttl: 1800
+
+  qwen4-stable:
+    cmd: >
+      ${qwen4-base}
+      --moe-cache-mib 2230
+      --port ${PORT}
+    ttl: 1800
+
+  qwen4-stable-cpuvision:
+    cmd: >
+      ${qwen4-base}
+      --moe-cache-mib 2730
+      --no-mmproj-offload
       --port ${PORT}
     ttl: 1800
