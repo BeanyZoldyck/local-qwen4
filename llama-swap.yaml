@@ -1,14 +1,9 @@
 # llama-swap: Discord bot talks to :9292 with model=qwen4
 # qwen4 weights: Qwara Unsloth UD-IQ3_XXS abliterated
-# Canonical copy also lives in C:\Users\chuka\local4ts
+# Canonical copy: C:\Users\chuka\Documents\GitHub\local4ts\llama-swap.yaml
 healthCheckTimeout: 900
 logLevel: info
 listen: "127.0.0.1:9292"
-
-hooks:
-  on_startup:
-    preload:
-      - qwen4
 
 models:
   qwen4:
@@ -42,4 +37,4 @@ models:
       --min-p 0.0
       --host 127.0.0.1
       --port ${PORT}
-    ttl: 0
+    ttl: 1800

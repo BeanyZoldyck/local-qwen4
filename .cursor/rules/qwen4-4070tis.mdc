@@ -8,7 +8,7 @@ alwaysApply: true
 This machine: **RTX 4070 Ti SUPER 16 GB**, **~32 GB RAM**, Windows. Inference is **llama.cpp only** (not Ollama).
 
 - Proxy: `llama-swap` `127.0.0.1:9292`, model id **`qwen4`**
-- Runtime config: `C:\Users\chuka\local4ts\llama-swap.yaml` (`ttl: 0`, preload `qwen4`)
+- Runtime config: `C:\Users\chuka\Documents\GitHub\local4ts\llama-swap.yaml` (`ttl: 1800`)
 - Start: `powershell -File C:\Users\chuka\llama\start-llama-swap.ps1`
 - Server: `C:\Users\chuka\llama-cpp-b13042\llama-server.exe` (needs `qwen4_moe`)
 - Weights: Qwara Unsloth **UD-IQ3_XXS abliterated** under `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\` + `mmproj-BF16.gguf`

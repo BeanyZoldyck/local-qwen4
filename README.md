@@ -20,11 +20,9 @@ Weights stay on disk (not in git):
 
 llama-server: `C:\Users\chuka\llama-cpp-b13042\llama-server.exe` (Qwen4 MoE). ffmpeg: `C:\Users\chuka\Documents\ffmpeg\bin`.
 
-## Stay loaded
+## Start
 
-`llama-swap.yaml`: **`ttl: 0`** (never idle-unload) and **`hooks.on_startup.preload: [qwen4]`**.
-
-Restart llama-swap after config changes.
+Idle **TTL is 1800s** (30 min). Edit `ttl` in `llama-swap.yaml` if you want it longer.
 
 ```powershell
 powershell -File C:\Users\chuka\llama\start-llama-swap.ps1

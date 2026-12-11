@@ -7,7 +7,7 @@
 
 param(
     [string]$SwapExe = "C:\Users\chuka\llama\llama-swap.exe",
-    [string]$Config = "C:\Users\chuka\local4ts\llama-swap.yaml",
+    [string]$Config = "C:\Users\chuka\Documents\GitHub\local4ts\llama-swap.yaml",
     [string]$MediaPath = "D:\models\qwen-media",
     [string]$Listen = "127.0.0.1:9292"
 )
@@ -57,5 +57,5 @@ for ($i = 0; $i -lt 30; $i++) {
 if (-not $ok) {
     Write-Host "Process started but /v1/models is not up yet. Check the llama-swap window."
 } else {
-    Write-Host "Ready. Model: qwen4 (35B-A3B IQ3 abliterated, ttl 0 / stay loaded)."
+    Write-Host "Ready. Model: qwen4 (35B-A3B IQ3 abliterated)."
 }
