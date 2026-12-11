@@ -30,6 +30,8 @@ powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
 
 That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
 
+After stopping llama-server, wait ~45 s before the next load. A server started within seconds of the previous one decodes ~5% slower (~119 vs ~126 tok/s, same tokens) for its whole life; 4/4 loads after a 45 s gap were fast.
+
 ## Endpoints
 
 - OpenAI: `http://127.0.0.1:9292/v1`
