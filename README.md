@@ -39,6 +39,7 @@ After stopping llama-server, wait ~45 s before the next load. A server started w
 Skipped for ergonomics:
 
 - **CUDA 13.5 build of llama.cpp** (`llama-b13171-bin-win-cuda-13.5-x64.zip`, same release as the CUDA 12.4 build in use). It needs NVIDIA driver 580+; this machine stays on 560.94 (CUDA 12.6) to avoid a driver update. Untested, so the gain is unknown.
+- **The OS: Windows 10 Enterprise LTSC 2021** instead of Linux. Under Windows' WDDM driver model only ~15.1 GB of the 16 GB VRAM is free to llama.cpp (15089 of 16375 MiB), so less of the expert cache fits on the GPU. VRAM overflow also falls back to slow system memory silently instead of failing (the "spill cliff" that the cache sizes above stay clear of), and the desktop shares the card. A headless Linux install would likely run faster; that is untested, so the gain is unknown.
 
 ## Endpoints
 
