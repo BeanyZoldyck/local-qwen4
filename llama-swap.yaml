@@ -15,7 +15,7 @@ models:
       --video-fps 2
       --video-ffmpeg-dir C:\Users\chuka\Documents\ffmpeg\bin
       --image-max-tokens 256
-      --load-mode mmap
+      --load-mode mmap+mlock
       --lazy-mode on
       -ot per_layer_token_embd=CPU,blk\.([6-9]|[12][0-9]|3[0-3])\.ffn_(up|gate|down)_exps.*=CPU
       -c 262144
