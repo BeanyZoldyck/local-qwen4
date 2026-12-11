@@ -8,7 +8,7 @@ listen: "127.0.0.1:9292"
 models:
   qwen4:
     cmd: >
-      C:\Users\chuka\llama-cpp-b13042\llama-server.exe
+      C:\Users\chuka\llama-cpp-b13171\llama-server.exe
       -m D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf
       --mmproj D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf
       --media-path D:\models\qwen-media\
@@ -24,11 +24,11 @@ models:
       -b 2048
       -ub 1024
       --spec-draft-n-ubatch 128
-      --moe-cache-mib 5340
+      --moe-cache-mib 5030
       -ngl 99
       -fa on
-      -ctk q5_1
-      -ctv q5_1
+      -ctk q8_0
+      -ctv q8_0
       --spec-type draft-mtp
       --spec-draft-n-max 2
       -fit on

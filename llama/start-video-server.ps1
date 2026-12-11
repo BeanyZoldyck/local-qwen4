@@ -10,7 +10,7 @@ param(
     [switch]$Fast,
     [string]$Model = "D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
     [string]$Mmproj = "D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf",
-    [string]$LlamaServer = "C:\Users\chuka\llama-cpp-b13042\llama-server.exe",
+    [string]$LlamaServer = "C:\Users\chuka\llama-cpp-b13171\llama-server.exe",
     [string]$FfmpegDir = "C:\Users\chuka\Documents\ffmpeg\bin",
     [string]$MediaPath = "D:\models\qwen-media",
     [string]$HostAddr = "127.0.0.1",
