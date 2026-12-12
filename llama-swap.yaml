@@ -1,6 +1,6 @@
 # llama-swap: Discord bot talks to :9292 with model=qwen4
 # qwen4 weights: Qwara Unsloth UD-IQ3_XXS abliterated
-# Canonical copy: llama-swap.yaml in the local-qwen repo (paths below use ${env.USERPROFILE})
+# Canonical copy: llama-swap.yaml in the local-qwen4 repo (paths below use ${env.USERPROFILE})
 #
 # Three ways to run the same model; pick one with the request's "model" field.
 # Only one is loaded at a time: asking for another unloads the current one.
