@@ -1,4 +1,4 @@
-# local-qwen
+# local-qwen4
 
 Local **Qwen4-35B-A3B** stack on an **RTX 4070 Ti SUPER** (16 GB VRAM, ~32 GB RAM). llama.cpp + llama-swap only. Configs and scripts; **no GGUF weights**.
 
@@ -13,8 +13,8 @@ Clone this exact setup on your own machine (Windows, NVIDIA GPU with 16 GB, 32 G
 Then point the repo at them:
 
 ```powershell
-git clone https://github.com/BeanyZoldyck/local-qwen.git
-cd local-qwen
+git clone https://github.com/BeanyZoldyck/local-qwen4.git
+cd local-qwen4
 powershell -ExecutionPolicy Bypass -File setup.ps1 -ModelDir D:\models\Qwen4-35B-A3B-GGUF -LlamaDir C:\llama-cpp-b13171 -Pi -Start
 ```
 

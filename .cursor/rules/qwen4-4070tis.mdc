@@ -1,9 +1,9 @@
 ---
-description: RTX 4070 Ti SUPER local Qwen4 llama.cpp setup (local-qwen)
+description: RTX 4070 Ti SUPER local Qwen4 llama.cpp setup (local-qwen4)
 alwaysApply: true
 ---
 
-# local-qwen — Qwen4 on 4070 Ti SUPER
+# local-qwen4 — Qwen4 on 4070 Ti SUPER
 
 This machine: **RTX 4070 Ti SUPER 16 GB**, **~32 GB RAM**, Windows. Inference is **llama.cpp only** (not Ollama).
 
