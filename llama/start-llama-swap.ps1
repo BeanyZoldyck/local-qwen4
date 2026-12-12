@@ -7,7 +7,7 @@
 
 param(
     [string]$SwapExe = "C:\Users\chuka\llama\llama-swap.exe",
-    [string]$Config = "C:\Users\chuka\Documents\GitHub\local4ts\llama-swap.yaml",
+    [string]$Config = "C:\Users\chuka\Documents\GitHub\local-qwen\llama-swap.yaml",
     [string]$MediaPath = "D:\models\qwen-media",
     [string]$Listen = "127.0.0.1:9292"
 )
