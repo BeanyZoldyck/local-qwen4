@@ -2,6 +2,28 @@
 
 Local **Qwen4-35B-A3B** stack on an **RTX 4070 Ti SUPER** (16 GB VRAM, ~32 GB RAM). llama.cpp + llama-swap only. Configs and scripts; **no GGUF weights**.
 
+## Try it
+
+Clone this exact setup on your own machine (Windows, NVIDIA GPU with 16 GB, 32 GB RAM). You need three things on disk:
+
+1. **The model folder**: the Qwen4-35B-A3B GGUF from [Hardware and model](#hardware-and-model) (single file or split `-00001-of-0000N`, in any subfolder) plus its `mmproj*.gguf` vision encoder.
+2. **The llama folder**: a llama.cpp Windows **CUDA** release, build 13171 or newer (`llama-bXXXXX-bin-win-cuda-12.4-x64.zip` plus the matching `cudart` zip, extracted together). Put `llama-server.exe` and `llama-swap.exe` ([llama-swap releases](https://github.com/mostlygeek/llama-swap/releases), `windows_amd64`) in it.
+3. Optional: ffmpeg on PATH for video input.
+
+Then point the repo at them:
+
+```powershell
+git clone https://github.com/BeanyZoldyck/local-qwen.git
+cd local-qwen
+powershell -ExecutionPolicy Bypass -File setup.ps1 -ModelDir D:\models\Qwen4-35B-A3B-GGUF -LlamaDir C:\llama-cpp-b13171 -Pi -Start
+```
+
+`setup.ps1` finds the GGUF, mmproj, `llama-server.exe` and `llama-swap.exe`, checks the llama.cpp build, GPU and RAM, and writes `llama-swap.local.yaml` (gitignored): the committed `llama-swap.yaml` with your paths swapped in and every tuning flag unchanged. `-Pi` adds the three models to Pi's `models.json` (your other providers are kept; the old file is saved as `models.json.bak`). `-Start` launches llama-swap on `http://127.0.0.1:9292/v1`. From then on `llama\start-llama-swap.ps1` picks up the local config by itself.
+
+Other options: `-SwapExe` (llama-swap elsewhere), `-MediaDir` (folder llama-server may read images/videos from; default `<ModelDir>\media`), `-FfmpegDir`, and `-Model` / `-Mmproj` when the folder holds more than one.
+
+First request loads the model (~1 min). Check the speed with `python bench\diverse.py` (expect ~125 tok/s on `qwen4`; see [Benchmarks](#benchmarks-what-to-expect)). On a card with less free VRAM, or with other GPU apps open, use `qwen4-stable` ([Variants](#variants)).
+
 ## Hardware and model
 
 | | |
@@ -28,7 +50,7 @@ Idle **TTL is 1800s** (30 min). Edit `ttl` in `llama-swap.yaml` if you want it l
 powershell -File llama\start-llama-swap.ps1
 ```
 
-That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
+That script reads `llama-swap.local.yaml` if `setup.ps1` wrote one, else **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
 
 ## Variants
 
