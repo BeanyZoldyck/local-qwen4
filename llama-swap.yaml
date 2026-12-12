@@ -1,6 +1,6 @@
 # llama-swap: Discord bot talks to :9292 with model=qwen4
 # qwen4 weights: Qwara Unsloth UD-IQ3_XXS abliterated
-# Canonical copy: C:\Users\chuka\Documents\GitHub\local-qwen\llama-swap.yaml
+# Canonical copy: llama-swap.yaml in the local-qwen repo (paths below use ${env.USERPROFILE})
 #
 # Three ways to run the same model; pick one with the request's "model" field.
 # Only one is loaded at a time: asking for another unloads the current one.
@@ -18,12 +18,12 @@ listen: "127.0.0.1:9292"
 
 macros:
   qwen4-base: >
-    C:\Users\chuka\llama-cpp-b13171\llama-server.exe
+    ${env.USERPROFILE}\llama-cpp-b13171\llama-server.exe
     -m D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf
     --mmproj D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf
     --media-path D:\models\qwen-media\
     --video-fps 2
-    --video-ffmpeg-dir C:\Users\chuka\Documents\ffmpeg\bin
+    --video-ffmpeg-dir ${env.USERPROFILE}\Documents\ffmpeg\bin
     --image-max-tokens 256
     --load-mode mmap+mlock
     --lazy-mode on

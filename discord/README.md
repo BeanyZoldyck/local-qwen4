@@ -16,7 +16,7 @@ A Discord bot that sends channel prompts to a local [llama-swap](https://github.
 ## Prerequisites
 
 - Windows PC (or Linux) with Python 3.10+
-- `llama-server.exe` at `C:\Users\chuka\llama\llama-server.exe`
+- `llama-server.exe` at `%USERPROFILE%\llama\llama-server.exe`
 - GGUF weights: `D:\models\Qwen4-35B-A3B-GGUF\` (UD-IQ3_XXS + `mmproj-BF16.gguf`)
 - A Discord account and a private server (guild)
 
@@ -31,16 +31,16 @@ A Discord bot that sends channel prompts to a local [llama-swap](https://github.
    - Scopes: `bot`
    - Bot permissions: `View Channels`, `Send Messages`, `Read Message History`, `Attach Files`
 5. Open the generated invite URL and add the bot to your private server.
-6. Enable **Developer Mode**, then right-click `#llm-fast` → **Copy Channel ID** (expected: `1551409844555088002`).
+6. Enable **Developer Mode**, then right-click `#llm-fast` → **Copy Channel ID** (this is your `<channel_id>`).
 
 ---
 
 ## Part 2 — llama-swap
 
-1. Start the proxy (downloads/config live under `C:\Users\chuka\llama`):
+1. Start the proxy (binaries live under `%USERPROFILE%\llama`; config is the repo-root `llama-swap.yaml`):
 
 ```powershell
-powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
+powershell -File llama\start-llama-swap.ps1
 ```
 
 It listens on `http://127.0.0.1:9292` and will start `llama-server` for:
@@ -62,7 +62,7 @@ curl http://127.0.0.1:9292/v1/models
 ## Part 3 — Bot setup
 
 ```powershell
-cd C:\Users\chuka\discord-ollama-bot
+cd discord
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -73,10 +73,10 @@ Edit `.env`:
 
 ```env
 DISCORD_TOKEN=your_bot_token_here
-ALLOWED_CHANNEL_IDS=1551409844555088002
+ALLOWED_CHANNEL_IDS=<channel_id>
 LLM_BASE_URL=http://127.0.0.1:9292
 LLM_MODEL=qwen4
-CHANNEL_MODELS=1551409844555088002:qwen4
+CHANNEL_MODELS=<channel_id>:qwen4
 ```
 
 Add more channels later as `ALLOWED_CHANNEL_IDS=id1,id2` and `CHANNEL_MODELS=id1:qwen4,id2:qwen4`.
@@ -133,5 +133,5 @@ python bot.py
 | `ollama_client.py` | OpenAI-compatible HTTP client (llama-swap) |
 | `commands.py` | Command prefix parsing and handlers |
 | `history.db` | Created at runtime (gitignored) |
-| `C:\Users\chuka\llama\llama-swap.yaml` | llama-swap model commands |
-| `C:\Users\chuka\llama\start-llama-swap.ps1` | Start llama-swap |
+| `..\llama-swap.yaml` | llama-swap model commands |
+| `..\llama\start-llama-swap.ps1` | Start llama-swap |

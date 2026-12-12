@@ -1,13 +1,13 @@
 ﻿# Start llama-swap (OpenAI proxy) on 127.0.0.1:9292.
 # Discord bot should use LLM_BASE_URL=http://127.0.0.1:9292
 #
-#   powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
+#   powershell -File llama\start-llama-swap.ps1
 #
 # Unload a standalone llama-server on :8080 first if the GPU is full.
 
 param(
-    [string]$SwapExe = "C:\Users\chuka\llama\llama-swap.exe",
-    [string]$Config = "C:\Users\chuka\Documents\GitHub\local-qwen\llama-swap.yaml",
+    [string]$SwapExe = "$env:USERPROFILE\llama\llama-swap.exe",
+    [string]$Config = "$PSScriptRoot\..\llama-swap.yaml",
     [string]$MediaPath = "D:\models\qwen-media",
     [string]$Listen = "127.0.0.1:9292"
 )
@@ -19,10 +19,10 @@ if (-not (Test-Path -LiteralPath $SwapExe)) {
 }
 if (-not (Test-Path -LiteralPath $Config)) { throw "config not found: $Config" }
 
-$llamaServer = "C:\Users\chuka\llama\llama-server.exe"
+$llamaServer = "$env:USERPROFILE\llama\llama-server.exe"
 if (-not (Test-Path -LiteralPath $llamaServer)) { throw "llama-server not found: $llamaServer" }
 
-$llamaServerQwen4 = "C:\Users\chuka\llama-cpp-b13171\llama-server.exe"
+$llamaServerQwen4 = "$env:USERPROFILE\llama-cpp-b13171\llama-server.exe"
 if (-not (Test-Path -LiteralPath $llamaServerQwen4)) { throw "Qwen4 llama-server not found: $llamaServerQwen4" }
 
 foreach ($w in @(
@@ -42,7 +42,7 @@ Write-Host "Unload Ollama / a lone llama-server first if VRAM is full."
 Start-Process -FilePath $SwapExe -ArgumentList @(
     "-config", $Config,
     "-listen", $Listen
-) -WorkingDirectory "C:\Users\chuka\llama"
+) -WorkingDirectory "$env:USERPROFILE\llama"
 
 Write-Host "Waiting for llama-swap..."
 $ok = $false

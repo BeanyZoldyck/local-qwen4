@@ -3,10 +3,10 @@
 # "failed to find a memory slot for batch of size 720".
 # A long clip also emits 100+ mtmd chunks and blows 16k context around chunk 45.
 #
-#   powershell -File C:\Users\chuka\llama\infer-video.ps1 -Video "D:\clip.mp4"
-#   powershell -File C:\Users\chuka\llama\infer-video.ps1 -Video "D:\clip.mp4" -Fast
-#   powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
-#   powershell -File C:\Users\chuka\llama\infer-video.ps1 -Server -Video "D:\clip.mp4" -Prompt "Who is on screen?"
+#   powershell -File llama\infer-video.ps1 -Video "D:\clip.mp4"
+#   powershell -File llama\infer-video.ps1 -Video "D:\clip.mp4" -Fast
+#   powershell -File llama\start-llama-swap.ps1
+#   powershell -File llama\infer-video.ps1 -Server -Video "D:\clip.mp4" -Prompt "Who is on screen?"
 
 param(
     [Parameter(Mandatory = $true)]
@@ -27,8 +27,8 @@ param(
 
     [string]$Model = "D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
     [string]$Mmproj = "D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf",
-    [string]$Ffmpeg = "C:\Users\chuka\Documents\ffmpeg\bin\ffmpeg.exe",
-    [string]$Cli = "C:\Users\chuka\llama\llama-mtmd-cli.exe",
+    [string]$Ffmpeg = "$env:USERPROFILE\Documents\ffmpeg\bin\ffmpeg.exe",
+    [string]$Cli = "$env:USERPROFILE\llama\llama-mtmd-cli.exe",
     [double]$Fps = 2,
     [int]$Width = 448,
     [int]$Cq = 32,
