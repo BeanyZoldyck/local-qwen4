@@ -10,3 +10,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# written by setup.ps1 (machine-specific paths)
+llama-swap.local.yaml
