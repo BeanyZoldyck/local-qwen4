@@ -1,17 +1,17 @@
 # Keep Qwen 3.8 + mmproj loaded. Pair with infer-video.ps1 -Server.
 #
-#   powershell -File C:\Users\chuka\llama\start-video-server.ps1
-#   powershell -File C:\Users\chuka\llama\start-video-server.ps1 -Fast
+#   powershell -File llama\start-video-server.ps1
+#   powershell -File llama\start-video-server.ps1 -Fast
 #
 # Then:
-#   powershell -File C:\Users\chuka\llama\infer-video.ps1 -Server -Video "D:\clip.mp4"
+#   powershell -File llama\infer-video.ps1 -Server -Video "D:\clip.mp4"
 
 param(
     [switch]$Fast,
     [string]$Model = "D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
     [string]$Mmproj = "D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf",
-    [string]$LlamaServer = "C:\Users\chuka\llama-cpp-b13171\llama-server.exe",
-    [string]$FfmpegDir = "C:\Users\chuka\Documents\ffmpeg\bin",
+    [string]$LlamaServer = "$env:USERPROFILE\llama-cpp-b13171\llama-server.exe",
+    [string]$FfmpegDir = "$env:USERPROFILE\Documents\ffmpeg\bin",
     [string]$MediaPath = "D:\models\qwen-media",
     [string]$HostAddr = "127.0.0.1",
     [int]$Port = 8080,
@@ -59,7 +59,7 @@ $llamaArgs = @(
     "--port", "$Port"
 )
 
-Start-Process -FilePath $LlamaServer -ArgumentList $llamaArgs -WorkingDirectory "C:\Users\chuka\llama"
+Start-Process -FilePath $LlamaServer -ArgumentList $llamaArgs -WorkingDirectory "$env:USERPROFILE\llama"
 Write-Host "Waiting for server..."
 $ok = $false
 for ($i = 0; $i -lt 90; $i++) {

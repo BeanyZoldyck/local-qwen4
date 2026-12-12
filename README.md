@@ -18,14 +18,14 @@ Weights stay on disk (not in git):
 - `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ3_XXS\Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf` (engram)
 - `D:\models\Qwen4-35B-A3B-GGUF\mmproj-BF16.gguf`
 
-llama-server: `C:\Users\chuka\llama-cpp-b13171\llama-server.exe` (Qwen4 MoE). ffmpeg: `C:\Users\chuka\Documents\ffmpeg\bin`.
+llama-server: `%USERPROFILE%\llama-cpp-b13171\llama-server.exe` (Qwen4 MoE). ffmpeg: `%USERPROFILE%\Documents\ffmpeg\bin`.
 
 ## Start
 
 Idle **TTL is 1800s** (30 min). Edit `ttl` in `llama-swap.yaml` if you want it longer.
 
 ```powershell
-powershell -File C:\Users\chuka\llama\start-llama-swap.ps1
+powershell -File llama\start-llama-swap.ps1
 ```
 
 That script reads **this repo’s** `llama-swap.yaml`. Do not start Ollama at the same time.
@@ -139,12 +139,12 @@ Skipped for ergonomics:
 - OpenAI: `http://127.0.0.1:9292/v1`
 - Model ids: `qwen4`, `qwen4-stable`, `qwen4-stable-cpuvision` (see [Variants](#variants))
 - Pi: `pi/models.json` (copy into `~/.pi/agent/models.json`)
-- Discord bot source is `discord/` (start with `discord\run-bot.bat`). `C:\Users\chuka\discord-ollama-bot` is a junction to that folder. `.env` stays untracked.
+- Discord bot source is `discord/` (start with `discord\run-bot.bat`). `.env` stays untracked.
 
 ## Video
 
 ```powershell
-powershell -File C:\Users\chuka\Documents\GitHub\local-qwen\llama\infer-video.ps1 -Server -Video "D:\clip.mp4"
+powershell -File llama\infer-video.ps1 -Server -Video "D:\clip.mp4"
 ```
 
 Pi video needs `npm:pi-video` and ffmpeg on PATH. Pi `input` must stay `["text","image"]` (checked on Pi 1.9.1): the models.json schema allows only those two, and adding `"video"` fails validation and drops the whole llama-swap provider. pi-video works around that by checking the endpoint's `/models` response for video support and attaching the video itself. pi-video needs Pi 1.x and Node >= 22.19 (this machine: Pi 1.9.1, Node 22.24).
