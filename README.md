@@ -2,6 +2,12 @@
 
 Local **Qwen4-35B-A3B** stack on an **RTX 4070 Ti SUPER** (16 GB VRAM, ~32 GB RAM). llama.cpp + llama-swap only. Configs and scripts; **no GGUF weights**.
 
+<p align="center">
+  <a href="media/pi-qwen4-demo.mp4"><img src="media/pi-qwen4-demo.gif" width="800" alt="Pi coding agent on local Qwen4 writes a sqlite todo app, runs it, and llama-server reports 134.4 tok/s generation"></a>
+</p>
+
+Pi 1.9.1 → llama-swap → Qwen4-35B-A3B IQ3_XXS + MTP on one RTX 4070 Ti SUPER: writes a todo app, runs it, **134.4 tok/s** generation. [Full-quality mp4](media/pi-qwen4-demo.mp4).
+
 ## Try it
 
 Clone this exact setup on your own machine (Windows, NVIDIA GPU with 16 GB, 32 GB RAM). You need three things on disk:
